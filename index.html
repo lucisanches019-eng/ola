@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Sorpresa Navideña para Danilo</title>
+<style>
+  :root {
+    --red: #e0162b;
+    --dark-red: #7a0b1a;
+    --blue: #1c3fd6;
+    --night-top: #060c24;
+    --night-mid: #0e1e4d;
+    --night-bot: #162e6e;
+    --gold: #ffd36b;
+    --snow: #f4f9ff;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  body {
+    background: radial-gradient(ellipse at 50% 100%, var(--night-bot) 0%, var(--night-mid) 48%, var(--night-top) 100%);
+    color: var(--snow);
+    font-family: 'Trebuchet MS', system-ui, -apple-system, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    position: relative;
+  }
+
+  /* Estrellas de fondo */
+  .stars {
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(1.5px 1.5px at 15% 12%, #fff, transparent),
+      radial-gradient(1px 1px at 72% 18%, #fff, transparent),
+      radial-gradient(1.5px 1.5px at 42% 8%, #fff, transparent),
+      radial-gradient(1px 1px at 88% 14%, #fff, transparent),
+      radial-gradient(1.2px 1.2px at 10% 42%, #fff, transparent),
+      radial-gradient(1.5px 1.5px at 90% 48%, #fff, transparent),
+      radial-gradient(1.5px 1.5px at 25% 80%, #fff, transparent),
+      radial-gradient(1.2px 1.2px at 80% 75%, #fff, transparent);
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  #snow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 6;
+  }
+
+  /* Guirnalda superior de luces navideñas */
+  .lights {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 36px;
+    display: flex;
+    justify-content: space-around;
+    z-index: 5;
+    pointer-events: none;
+  }
+  .lights::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 5px;
+    height: 10px;
+    border-bottom: 2px solid rgba(255,255,255,0.25);
+    border-radius: 0 0 50% 50% / 0 0 100% 100%;
+  }
+  .bulb {
+    width: 10px;
+    height: 14px;
+    border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+    margin-top: 10px;
+    animation: blink 1.5s infinite alternate;
+    box-shadow: 0 0 12px 3px currentColor;
+    background: currentColor;
+  }
+  .bulb:nth-child(4n+1) { color: #ff2e4a; }
+  .bulb:nth-child(4n+2) { color: #ffd36b; animation-delay: 0.35s; }
+  .bulb:nth-child(4n+3) { color: #3aa0ff; animation-delay: 0.7s; }
+  .bulb:nth-child(4n)   { color: #4dff9a; animation-delay: 1.05s; }
+  @keyframes blink {
+    0% { opacity: 0.35; transform: scale(0.9); }
+    100% { opacity: 1; transform: scale(1.08); }
+  }
+
+  /* Esferas navideñas colgantes */
+  .ornaments {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 4;
+    pointer-events: none;
+  }
+  .ornament {
+    position: absolute;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: swayOrnament 3s ease-in-out infinite alternate;
+  }
+  .ornament-string {
+    width: 1.5px;
+    background: rgba(255, 211, 107, 0.7);
+  }
+  .ornament-ball {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    position: relative;
+    box-shadow: inset -4px -4px 8px rgba(0,0,0,0.45), 0 0 12px rgba(255,211,107,0.4);
+  }
+  .ornament-ball::before {
+    content: "";
+    position: absolute;
+    top: -4px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 8px;
+    height: 5px;
+    background: var(--gold);
+    border-radius: 2px;
+  }
+  @keyframes swayOrnament {
+    0% { transform: rotate(-5deg); }
+    100% { transform: rotate(5deg); }
+  }
+
+  main {
+    z-index: 4;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin-top: 10px;
+  }
+
+  /* Escenario de la puerta centrado */
+  .stage {
+    position: relative;
+    width: min(315px, 84vw);
+    height: min(445px, 68vh);
+    perspective: 1400px;
+  }
+
+  .frame {
+    position: absolute;
+    inset: -9px;
+    border-radius: 16px;
+    background: linear-gradient(145deg, #ffd36b, #b88318);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.65), inset 0 0 0 2.5px #4a2a0c;
+    z-index: 1;
+  }
+
+  /* Interior revelado al abrir la puerta */
+  .room {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 10px;
+    overflow: hidden;
+    background: radial-gradient(circle at 50% 22%, #251942 0%, #101533 65%, #090d24 100%);
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 10px 14px;
+  }
+
+  .spidey-wrap {
+    width: 100%;
+    max-width: 200px;
+    height: 185px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+  }
+
+  .spidey-wrap svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  #spidey-pendulum {
+    transform-origin: 130px 0px;
+    animation: swingSpidey 3.2s ease-in-out infinite alternate;
+  }
+  @keyframes swingSpidey {
+    0%   { transform: rotate(-9deg); }
+    100% { transform: rotate(9deg); }
+  }
+
+  #santa-pom {
+    transform-origin: 144px 198px;
+    animation: pomBounce 1.4s ease-in-out infinite alternate;
+  }
+  @keyframes pomBounce {
+    0%   { transform: translateX(-2px) rotate(-8deg); }
+    100% { transform: translateX(3px) rotate(10deg); }
+  }
+
+  .twinkle-star {
+    animation: starPulse 1.8s ease-in-out infinite alternate;
+  }
+  @keyframes starPulse {
+    0%   { opacity: 0.45; transform: scale(0.9); }
+    100% { opacity: 1; transform: scale(1.1); }
+  }
+
+  .surprise-card {
+    width: 100%;
+    background: linear-gradient(145deg, rgba(24, 24, 52, 0.95), rgba(66, 14, 26, 0.95));
+    border: 1.8px solid var(--gold);
+    border-radius: 12px;
+    padding: 12px 10px;
+    text-align: center;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55), inset 0 0 12px rgba(255, 211, 107, 0.12);
+  }
+
+  .pill-badge {
+    display: inline-block;
+    background: linear-gradient(90deg, #d8162b, #f0243a);
+    color: #fff;
+    font-weight: 800;
+    font-size: 0.72rem;
+    letter-spacing: 0.05em;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+    box-shadow: 0 3px 10px rgba(224, 22, 43, 0.5);
+  }
+
+  .surprise-quote {
+    font-family: Impact, 'Arial Black', sans-serif;
+    font-style: italic;
+    font-size: clamp(1.05rem, 4.2vw, 1.32rem);
+    line-height: 1.18;
+    color: var(--gold);
+    text-transform: uppercase;
+    text-shadow: 2px 2px 0 #3d0810, 0 0 10px rgba(255, 211, 107, 0.3);
+  }
+
+  .close-link {
+    margin-top: 8px;
+    background: none;
+    border: none;
+    color: var(--gold);
+    font-family: 'Trebuchet MS', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-decoration: underline;
+    cursor: pointer;
+    opacity: 0.85;
+    padding: 2px 8px;
+  }
+
+  /* Puerta frontal 3D */
+  .door {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform-origin: left center;
+    transform-style: preserve-3d;
+    transition: transform 1.2s cubic-bezier(0.45, 0.05, 0.2, 1);
+    cursor: pointer;
+    border-radius: 10px;
+    background: linear-gradient(160deg, #cf152b 0%, #800b1a 100%);
+    box-shadow: inset 0 0 0 4px rgba(255, 211, 107, 0.35), inset 0 0 30px rgba(0,0,0,0.5), 5px 0 20px rgba(0,0,0,0.55);
+    border: none;
+    color: inherit;
+    z-index: 4;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .door::before, .door::after {
+    content: "";
+    position: absolute;
+    left: 10%;
+    right: 10%;
+    border-radius: 8px;
+    background: linear-gradient(160deg, #ab0f22, #5e0713);
+    box-shadow: inset 0 0 12px rgba(0,0,0,0.6);
+    pointer-events: none;
+  }
+  .door::before { top: 6%; height: 38%; }
+  .door::after  { bottom: 6%; height: 38%; }
+
+  .door.open {
+    transform: rotateY(-115deg);
+    pointer-events: none;
+  }
+
+  .web-door {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.25;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Corona navideña con lazo */
+  .wreath {
+    position: absolute;
+    top: 48%;
+    left: 50%;
+    width: 132px;
+    height: 132px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    border: 15px solid #157a3a;
+    box-shadow: inset 0 0 6px #093819, 0 4px 12px rgba(0,0,0,0.45);
+    z-index: 2;
+    pointer-events: none;
+  }
+  .wreath::after {
+    content: "";
+    position: absolute;
+    bottom: -24px;
+    left: 50%;
+    width: 38px;
+    height: 22px;
+    transform: translateX(-50%);
+    background: var(--gold);
+    clip-path: polygon(0 0, 50% 42%, 100% 0, 100% 100%, 50% 60%, 0 100%);
+  }
+  .wreath i {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #ff3a52;
+    top: -10px;
+    left: 26%;
+    box-shadow: 42px 50px 0 #ff3a52, -8px 66px 0 #ffd36b, 62px 8px 0 #ffd36b;
+  }
+
+  .door-hint {
+    position: absolute;
+    bottom: 8%;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-weight: 800;
+    font-size: 0.9rem;
+    color: #fff;
+    z-index: 3;
+    animation: pulseHint 1.5s infinite;
+  }
+  @keyframes pulseHint {
+    50% { opacity: 0.4; }
+  }
+
+  .knob {
+    position: absolute;
+    right: 7%;
+    top: 54%;
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fff4b8, #c79216);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.6);
+    z-index: 3;
+  }
+
+  /* Decoraciones navideñas inferiores (árboles, regalos y suelo nevado) */
+  .ground {
+    position: fixed;
+    left: -5%;
+    right: -5%;
+    bottom: 0;
+    height: 44px;
+    background: linear-gradient(180deg, #f4f9ff 0%, #bfd6f6 100%);
+    border-radius: 50% 50% 0 0 / 26px 26px 0 0;
+    z-index: 3;
+    box-shadow: 0 -4px 20px rgba(255,255,255,0.25);
+    pointer-events: none;
+  }
+
+  .bottom-decor {
+    position: fixed;
+    bottom: 22px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding: 0 12px;
+    z-index: 2;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+
+<div class="stars"></div>
+<canvas id="snow"></canvas>
+
+<!-- Luces navideñas superiores -->
+<div class="lights" id="lights"></div>
+
+<!-- Esferas navideñas colgando -->
+<div class="ornaments">
+  <div class="ornament" style="left: 12%; animation-delay: 0.2s;">
+    <div class="ornament-string" style="height: 42px;"></div>
+    <div class="ornament-ball" style="background: radial-gradient(circle at 30% 30%, #ff6b81, #c9142b);"></div>
+  </div>
+  <div class="ornament" style="right: 12%; animation-delay: 0.8s;">
+    <div class="ornament-string" style="height: 52px;"></div>
+    <div class="ornament-ball" style="background: radial-gradient(circle at 30% 30%, #ffe699, #d49b1a);"></div>
+  </div>
+</div>
+
+<main>
+  <div class="stage" id="stage">
+    <div class="frame"></div>
+
+    <!-- Contenido revelado -->
+    <div class="room">
+      <div class="spidey-wrap">
+        <svg viewBox="0 0 260 235" aria-label="Spider-Man navideño colgando boca abajo">
+          <path class="twinkle-star" d="M62 118 L66 127 L75 131 L66 135 L62 144 L58 135 L49 131 L58 127 Z" fill="#ffd36b"/>
+          <path class="twinkle-star" style="animation-delay:0.8s" d="M198 106 L201 113 L208 116 L201 119 L198 126 L195 119 L188 116 L195 113 Z" fill="#4cc3ff"/>
+
+          <g id="spidey-pendulum">
+            <line x1="130" y1="0" x2="130" y2="75" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+            <line x1="130" y1="22" x2="117" y2="27" stroke="#ffffff" stroke-width="1.5"/>
+            <circle cx="114" cy="28" r="4.5" fill="#ff3b4e"/>
+            <line x1="130" y1="42" x2="143" y2="47" stroke="#ffffff" stroke-width="1.5"/>
+            <circle cx="146" cy="48" r="4.5" fill="#ffd36b"/>
+            <line x1="130" y1="60" x2="119" y2="64" stroke="#ffffff" stroke-width="1.5"/>
+            <circle cx="116" cy="65" r="4.2" fill="#3be87a"/>
+
+            <path d="M108 88 L88 64 L106 42 L118 52 L106 66 L120 82 Z" fill="#1c3fd6" stroke="#0c1b66" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M106 42 L118 52 L110 61 L99 51 Z" fill="#e0162b"/>
+
+            <path d="M152 88 L172 64 L154 42 L142 52 L154 66 L140 82 Z" fill="#1c3fd6" stroke="#0c1b66" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M154 42 L142 52 L150 61 L161 51 Z" fill="#e0162b"/>
+
+            <path d="M104 82 Q130 74 156 82 L150 132 Q130 140 110 132 Z" fill="#e0162b" stroke="#7a0b1a" stroke-width="2.2"/>
+            <path d="M104 86 L112 90 L110 124 L106 122 Z" fill="#1c3fd6"/>
+            <path d="M156 86 L148 90 L150 124 L154 122 Z" fill="#1c3fd6"/>
+            <g transform="translate(130, 108)" fill="#141414" stroke="#141414" stroke-width="1.6" stroke-linecap="round">
+              <ellipse cx="0" cy="0" rx="4.5" ry="6"/>
+              <path d="M-4 -3 L-11 -9 M4 -3 L11 -9 M-4 3 L-11 9 M4 3 L11 9"/>
+            </g>
+
+            <path d="M110 124 L86 92 L114 68 L124 76 L104 93 L120 116 Z" fill="#1c3fd6" stroke="#0c1b66" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M114 68 L124 76 L116 84 L106 76 Z" fill="#e0162b"/>
+
+            <path d="M150 124 L174 92 L146 68 L136 76 L156 93 L140 116 Z" fill="#1c3fd6" stroke="#0c1b66" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M146 68 L136 76 L144 84 L154 76 Z" fill="#e0162b"/>
+
+            <circle cx="130" cy="72" r="8.5" fill="#e0162b" stroke="#222" stroke-width="2"/>
+
+            <ellipse cx="130" cy="154" rx="25" ry="27" fill="#e0162b" stroke="#7a0b1a" stroke-width="2.2"/>
+            <g stroke="#7a0b1a" stroke-width="1.1" fill="none" opacity="0.75">
+              <path d="M130 127 L130 181"/>
+              <path d="M116 130 Q120 154 116 178"/>
+              <path d="M144 130 Q140 154 144 178"/>
+              <path d="M106 146 Q130 153 154 146"/>
+              <path d="M107 162 Q130 168 153 162"/>
+            </g>
+            <path d="M111 154 Q118 143 127 156 Q121 167 112 164 Q107 159 111 154 Z" fill="#ffffff" stroke="#111111" stroke-width="2.6"/>
+            <path d="M149 154 Q142 143 133 156 Q139 167 148 164 Q153 159 149 154 Z" fill="#ffffff" stroke="#111111" stroke-width="2.6"/>
+
+            <path d="M104 176 Q112 214 148 214 Q162 214 166 202 Q152 204 148 192 Q154 182 156 176 Q130 170 104 176 Z" fill="#d91429" stroke="#7a0b1a" stroke-width="2.2"/>
+            <rect x="100" y="170" width="60" height="13" rx="6.5" fill="#ffffff" stroke="#d0d9e6" stroke-width="1.5"/>
+            <g id="santa-pom">
+              <circle cx="164" cy="204" r="9.5" fill="#ffffff" stroke="#d0d9e6" stroke-width="1.5"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <div class="surprise-card">
+        <div class="pill-badge">✨ SORPRESA ✨</div>
+        <div class="surprise-quote">
+          "QUE NO TE DUELA LA CABEZA QUE PRONTO SE ESTRENA AVENGERS DOOMSDAY"
+        </div>
+      </div>
+
+      <button type="button" class="close-link" id="closeBtn">Volver a cerrar la puerta</button>
+    </div>
+
+    <!-- Puerta frontal únicamente con la corona/lazo navideño -->
+    <button type="button" class="door" id="doorBtn" aria-label="Abrir puerta sorpresa">
+      <svg class="web-door" viewBox="0 0 340 495" fill="none" stroke="#fff" stroke-width="1.1">
+        <path d="M340 0L0 495M340 0L0 260M340 0L110 495M340 0L0 105M340 0L245 495"/>
+        <path d="M280 0Q270 42 340 72M220 0Q200 115 340 145M150 0Q120 195 340 225M60 0Q40 280 340 310"/>
+      </svg>
+      <div class="wreath"><i></i></div>
+      <div class="knob"></div>
+      <div class="door-hint">Toca para abrir 🎵</div>
+    </button>
+  </div>
+</main>
+
+<!-- Decoración navideña inferior: pinos y regalos sobre la nieve -->
+<div class="bottom-decor">
+  <svg width="75" height="90" viewBox="0 0 80 95">
+    <polygon points="40,8 15,42 65,42" fill="#146b33"/>
+    <polygon points="40,26 10,64 70,64" fill="#1a8540"/>
+    <polygon points="40,46 5,85 75,85" fill="#1ea14d"/>
+    <rect x="34" y="85" width="12" height="10" fill="#5c3317"/>
+    <circle cx="40" cy="7" r="4" fill="#ffd36b"/>
+    <circle cx="30" cy="35" r="2.5" fill="#ff3a52"/>
+    <circle cx="52" cy="54" r="2.5" fill="#ffd36b"/>
+    <circle cx="25" cy="72" r="2.5" fill="#3aa0ff"/>
+  </svg>
+
+  <svg width="75" height="90" viewBox="0 0 80 95">
+    <polygon points="40,8 15,42 65,42" fill="#146b33"/>
+    <polygon points="40,26 10,64 70,64" fill="#1a8540"/>
+    <polygon points="40,46 5,85 75,85" fill="#1ea14d"/>
+    <rect x="34" y="85" width="12" height="10" fill="#5c3317"/>
+    <circle cx="40" cy="7" r="4" fill="#ffd36b"/>
+    <circle cx="48" cy="35" r="2.5" fill="#3aa0ff"/>
+    <circle cx="28" cy="55" r="2.5" fill="#ff3a52"/>
+    <circle cx="54" cy="74" r="2.5" fill="#ffd36b"/>
+  </svg>
+</div>
+
+<div class="ground"></div>
+
+<audio id="bgMusic" preload="auto" playsinline>
+  <source src="cancion.mp3" type="audio/mpeg">
+  <source src="Download-_4_.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  // Generar luces superiores
+  const lightsContainer = document.getElementById('lights');
+  const bulbCount = window.innerWidth < 480 ? 14 : 24;
+  for (let i = 0; i < bulbCount; i++) {
+    const bulb = document.createElement('div');
+    bulb.className = 'bulb';
+    lightsContainer.appendChild(bulb);
+  }
+
+  const doorBtn = document.getElementById('doorBtn');
+  const closeBtn = document.getElementById('closeBtn');
+  const music = document.getElementById('bgMusic');
+  const MAX_SECONDS = 56.0;
+  let guardTimer = null;
+
+  function enforceLimit() {
+    if (music.currentTime >= MAX_SECONDS) {
+      music.currentTime = 0;
+      if (!music.paused) {
+        music.play().catch(() => {});
+      }
+    }
+  }
+
+  music.addEventListener('timeupdate', enforceLimit);
+
+  function startMusic() {
+    music.muted = false;
+    music.volume = 1.0;
+    if (music.currentTime >= MAX_SECONDS) {
+      music.currentTime = 0;
+    }
+    music.play().then(() => {
+      clearInterval(guardTimer);
+      guardTimer = setInterval(enforceLimit, 120);
+    }).catch(err => {
+      console.log("Audio block prevented:", err);
+    });
+  }
+
+  function stopMusic() {
+    clearInterval(guardTimer);
+    guardTimer = null;
+    music.pause();
+    music.currentTime = 0;
+  }
+
+  function openDoor() {
+    if (doorBtn.classList.contains('open')) return;
+    music.play().then(() => {
+      music.pause();
+      music.currentTime = 0;
+      startMusic();
+    }).catch(() => {});
+
+    doorBtn.classList.add('open');
+  }
+
+  function closeDoor() {
+    doorBtn.classList.remove('open');
+    stopMusic();
+  }
+
+  doorBtn.addEventListener('click', openDoor);
+  closeBtn.addEventListener('click', closeDoor);
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      music.pause();
+    } else if (doorBtn.classList.contains('open')) {
+      startMusic();
+    }
+  });
+
+  // Nieve animada
+  const canvas = document.getElementById('snow');
+  const ctx = canvas.getContext('2d');
+  let W, H, flakes = [];
+
+  function resizeSnow() {
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+    const count = Math.min(90, Math.floor(W / 6));
+    flakes = Array.from({ length: count }, () => createFlake(true));
+  }
+
+  function createFlake(randomY) {
+    return {
+      x: Math.random() * W,
+      y: randomY ? Math.random() * H : -10,
+      r: Math.random() * 2.5 + 1,
+      s: Math.random() * 0.8 + 0.4,
+      a: Math.random() * Math.PI * 2,
+      w: Math.random() * 0.02 + 0.005
+    };
+  }
+
+  function animateSnow() {
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = '#ffffff';
+    for (const f of flakes) {
+      f.y += f.s;
+      f.a += f.w;
+      f.x += Math.sin(f.a) * 0.5 + 0.1;
+      if (f.y > H + 10 || f.x > W + 10) {
+        Object.assign(f, createFlake(false));
+      }
+      ctx.globalAlpha = 0.35 + f.r / 5;
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    requestAnimationFrame(animateSnow);
+  }
+  window.addEventListener('resize', resizeSnow);
+  resizeSnow();
+  animateSnow();
+</script>
+</body>
+</html>
